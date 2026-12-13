@@ -244,7 +244,7 @@ var pl=el.getAttribute('data-play');if(pl){loadSong(parseInt(pl,10),true,false)}
 var g=el.getAttribute('data-go');var act=el.getAttribute('data-act'),n=parseInt(el.getAttribute('data-n'),10);
 if(g){var rr=parse();if(g.indexOf('/p/')===0&&!pl&&rr.name==='home'){/* mood card: start playing */loadSong(parseInt(g.split('/')[2],10),true,false)}go(g);if(g==='/'&&location.hash===''){render()}return}
 if(act==='toggle'){if(cur<0)return;toggle()}else if(act==='prev'){if(au.currentTime>4)au.currentTime=0;else stepSong(-1)}else if(act==='next'){stepSong(1)}
-else if(act==='pm'){var O=['seq','loop','one','shuf'];PM=O[(O.indexOf(PM)+1)%4];ls('pm',PM);var b=document.querySelectorAll('[data-act=pm]');for(var i=0;i<b.length;i++)b[i].innerHTML=pmLabel();toast(pmTip())}else if(act==='album'){queue=albIds(1);inSleep=false;loadSong(queue[0],true,true);go('/p/'+queue[0])}else if(act==='dl'){dlAll()}
+else if(act==='pm'){var O=['seq','loop','one','shuf'];PM=O[(O.indexOf(PM)+1)%4];ls('pm',PM);var b=document.querySelectorAll('[data-act=pm]');for(var i=0;i<b.length;i++)b[i].innerHTML=tr(pmLabel());toast(pmTip())}else if(act==='album'){queue=albIds(1);inSleep=false;loadSong(queue[0],true,true);go('/p/'+queue[0])}else if(act==='dl'){dlAll()}
 else if(act==='fsm'||act==='fsp'){var f=parseInt(ls('fs'),10)||20;f+=act==='fsp'?2:-2;if(f<16)f=16;if(f>34)f=34;ls('fs',String(f));$('lyr').style.fontSize=f+'px'}
 else if(act==='share'){var note=($('snote').value||'').replace(/^\s+|\s+$/g,'');var u=shareUrl(n,note);var sg=song(n);if(navigator.share){navigator.share({title:tr('福音詩歌：')+tt(sg),text:(note?note+'\n':'')+tr((L==='en'?'"'+tt(sg)+'"':'《'+tt(sg)+'》')),url:u}).catch(function(){})}else copyText(u,'連結已複製，請貼給朋友')}
 else if(act==='copy'){var note2=($('snote').value||'').replace(/^\s+|\s+$/g,'');copyText(shareUrl(n,note2),'連結已複製')}
@@ -258,7 +258,7 @@ else if(act==='tdone'){$('tout').value='"'+cur+'":'+JSON.stringify(tmark)+','}
 });
 /*UPD*/
 /* ---------- 自動更新 ---------- */
-var VER='2026.12.14.0047',pendingUpd=false;
+var VER='2026.12.14.0052',pendingUpd=false;
 function applyUpdate(force){try{if(!force&&sessionStorage.getItem('upd')===pendingUpd)return;sessionStorage.setItem('upd',pendingUpd)}catch(e){}
 var done=function(){var u=location.pathname+'?u='+Date.now()+location.hash;location.replace(u)};
 var fresh=function(){var fs=['index.html','sw.js','manifest.json','version.json','data/a01.js'],p=[];for(var i=0;i<fs.length;i++){try{p.push(fetch(fs[i]+'?t='+Date.now(),{cache:'reload'}).catch(function(){}))}catch(e){}}try{p.push(fetch('index.html',{cache:'reload'}).catch(function(){}));p.push(fetch(location.pathname,{cache:'reload'}).catch(function(){}))}catch(e){}return Promise.all(p)};
