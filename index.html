@@ -154,7 +154,7 @@ ms.setActionHandler('previoustrack',function(){stepSong(-1)});ms.setActionHandle
 try{ms.setActionHandler('seekbackward',function(){au.currentTime=Math.max(0,au.currentTime-10)});ms.setActionHandler('seekforward',function(){au.currentTime=Math.min(au.duration||1e9,au.currentTime+10)})}catch(e3){}
 try{ms.setActionHandler('seekto',function(e){if(e&&e.seekTime!=null)au.currentTime=e.seekTime})}catch(e2){}}}catch(e){}
 /* ---------- pages ---------- */
-function pHome(){var h='<div class="langs"><button data-act="lang" data-l="hant"'+(L==='hant'?' class="on"':'')+'>繁</button><button data-act="lang" data-l="hans"'+(L==='hans'?' class="on"':'')+'>简</button><button data-act="lang" data-l="en"'+(L==='en'?' class="on"':'')+'>EN</button></div><img class="cover" src="img/cover.jpg" alt="福音詩歌"><h1>你現在怎麼了？</h1><p class="sub">選一個最像你現在的樣子，<br>我們為你放一首歌。</p>';
+function pHome(){var h='<div class="langs"><button data-act="lang" data-l="hant"'+(L==='hant'?' class="on"':'')+'>繁</button><button data-act="lang" data-l="hans"'+(L==='hans'?' class="on"':'')+'>简</button><button data-act="lang" data-l="en"'+(L==='en'?' class="on"':'')+'>EN</button></div><img class="cover" src="'+(L==='hans'?'img/cover_sc.jpg':L==='en'?'img/cover_en.jpg':'img/cover.jpg')+'" alt="福音詩歌"><h1>你現在怎麼了？</h1><p class="sub">選一個最像你現在的樣子，<br>我們為你放一首歌。</p>';
 var lp=parseInt(ls('lp'),10);if(lp&&song(lp)){h+='<button class="last" data-go="/p/'+lp+'"><small>上次聽到一半</small>'+esc(tt(song(lp)))+'</button>'}
 h+='<div class="cards">';var ri=readyIds();for(var i=0;i<ri.length;i++){var sx=song(ri[i]);if(tm(sx))h+='<button class="card" data-go="/p/'+sx.id+'">'+esc(tm(sx))+'</button>'}
 h+='</div><div class="quiet"><button data-act="album">依序聽《平安》十首</button><br><button data-go="/albums">十四輯全部歌曲</button><br><button data-go="/sleep">睡前聽</button><br><button data-go="/timer">定時播放</button><br><button data-act="dl">存到手機，沒網路也能聽</button><br><button data-go="/about">關於這些歌</button></div><div class="bless">願你今晚，有一點安靜。</div>';return h}
@@ -271,7 +271,7 @@ else if(act==='tdone'){var nl=document.querySelectorAll('#tl .ln').length;if(tma
 });
 /*UPD*/
 /* ---------- 自動更新 ---------- */
-var VER='2026.12.14.0113',pendingUpd=false;
+var VER='2026.12.14.0117',pendingUpd=false;
 function applyUpdate(force){try{if(!force&&sessionStorage.getItem('upd')===pendingUpd)return;sessionStorage.setItem('upd',pendingUpd)}catch(e){}
 var done=function(){var u=location.pathname+'?u='+Date.now()+location.hash;location.replace(u)};
 var fresh=function(){var fs=['index.html','sw.js','manifest.json','version.json','data/a01.js'],p=[];for(var i=0;i<fs.length;i++){try{p.push(fetch(fs[i]+'?t='+Date.now(),{cache:'reload'}).catch(function(){}))}catch(e){}}try{p.push(fetch('index.html',{cache:'reload'}).catch(function(){}));p.push(fetch(location.pathname,{cache:'reload'}).catch(function(){}))}catch(e){}return Promise.all(p)};
