@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2a3a">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="img/icon192.png"><title>福音詩歌・平安</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#1b2a3a;color:#f3ead8;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{background:linear-gradient(180deg,#1b2a3a 0%,#2c3e50 55%,#4a4a52 100%);min-height:100vh;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.cover{display:block;width:calc(100% + 32px);margin:0 -16px;aspect-ratio:1/1;max-height:62vh;object-fit:cover;object-position:center 40%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+header{padding:0 4px 14px;text-align:center}
+header small{letter-spacing:.3em;color:#d9b97a;font-size:13px}
+header h1{margin:6px 0 4px;font-size:28px;font-weight:600;letter-spacing:.15em}
+header p{margin:0;color:#c8c2b4;font-size:14px;line-height:1.7}
+.list{margin-top:14px}
+.row{display:flex;align-items:center;gap:12px;padding:14px 12px;border-radius:14px;margin-bottom:8px;background:rgba(255,255,255,.06);cursor:pointer}
+.row.on{background:rgba(217,185,122,.2);box-shadow:inset 0 0 0 1px rgba(217,185,122,.55)}
+.num{width:30px;text-align:center;color:#d9b97a;font-size:17px}
+.row .tt{flex:1;min-width:0}
+.row .t1{font-size:17px;line-height:1.35}
+.row .t2{font-size:12.5px;color:#bdb7a8;margin-top:2px}
+.row .du{font-size:12.5px;color:#bdb7a8}
+.bars{display:none;gap:2px;align-items:flex-end;height:16px}
+.row.on.pl .bars{display:flex}
+.bars i{width:3px;background:#d9b97a;animation:b 0.9s infinite ease-in-out;height:6px}
+.bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}
+@keyframes b{50%{height:16px}}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(20,30,42,.97);border-top:1px solid rgba(217,185,122,.3);padding:10px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.bottom .in{max-width:560px;margin:0 auto}
+.now{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.now b{font-size:16px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.now span{font-size:12px;color:#d9b97a;white-space:nowrap}
+.seek{display:flex;align-items:center;gap:8px;margin:6px 0}
+.seek em{font-style:normal;font-size:12px;color:#bdb7a8;width:38px;text-align:center}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:3px;background:rgba(255,255,255,.2);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#d9b97a}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#d9b97a}
+.ctl{display:flex;justify-content:space-between;align-items:center}
+.ctl button{background:none;border:0;color:#f3ead8;font-size:15px;padding:8px 10px;min-width:44px;min-height:44px;cursor:pointer;border-radius:22px;font-family:inherit}
+.ctl .big{background:#d9b97a;color:#1b2a3a;font-size:22px;width:56px;height:56px;border-radius:50%;padding:0}
+.ctl .sm{font-size:12.5px;color:#d9b97a}
+.ctl .act{color:#1b2a3a;background:#d9b97a;padding:8px 12px;border-radius:16px;min-height:0}
+.lyr{position:fixed;inset:0;background:linear-gradient(180deg,#1b2a3a,#2c3e50);z-index:10;overflow-y:auto;display:none;padding:0 0 40px}
+.lyr.show{display:block}
+.lyr .top{position:sticky;top:0;background:rgba(27,42,58,.96);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(217,185,122,.25)}
+.lyr .top button{background:none;border:1px solid rgba(217,185,122,.5);color:#d9b97a;border-radius:16px;padding:8px 14px;font-size:14px;font-family:inherit;min-height:40px}
+.lyr h2{margin:22px 0 4px;font-size:25px;text-align:center;font-weight:600;letter-spacing:.08em}
+.verse{margin:14px 0 6px;padding:14px 16px;border-radius:12px;background:rgba(217,185,122,.13);border-left:3px solid #d9b97a;font-size:16px;line-height:1.9}
+.verse b{display:block;color:#d9b97a;font-size:13px;font-weight:500;margin-bottom:4px}
+.sec{margin-top:20px}
+.sec h4{margin:0 0 6px;color:#d9b97a;font-size:13px;letter-spacing:.3em;font-weight:500}
+.sec p{margin:0;font-size:18px;line-height:2}
+.sec p.j{color:#ffe7ae}
+.note{margin-top:24px;font-size:12.5px;color:#a8a294;line-height:1.7;text-align:center}
+.tm{position:fixed;left:16px;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));max-width:528px;margin:0 auto;background:#263749;border:1px solid rgba(217,185,122,.5);border-radius:14px;padding:10px;display:none;z-index:8;gap:8px;flex-wrap:wrap;justify-content:center}
+.tm.show{display:flex}
+.tm button{background:rgba(255,255,255,.08);border:0;color:#f3ead8;padding:10px 14px;border-radius:12px;font-size:15px;font-family:inherit;min-height:42px}
+</style></head><body>
+<div class="wrap">
+<img class="cover" src="img/cover.jpg" alt="福音詩歌"><header><small>福 音 詩 歌</small><h1>平　安</h1><p>十首歌，陪你在夜深的時候，安靜聽一聽。</p></header>
+<div class="list" id="list"></div>
+</div>
+<div class="tm" id="tm"><button data-m="15">15 分鐘</button><button data-m="30">30 分鐘</button><button data-m="60">60 分鐘</button><button data-m="0">關閉定時</button></div>
+<div class="bottom"><div class="in">
+<div class="now" id="now"><b id="nt">點一首歌開始聽</b><span>歌詞 ▲</span></div>
+<div class="seek"><em id="cur">0:00</em><input type="range" id="sk" min="0" max="1000" value="0"><em id="tot">0:00</em></div>
+<div class="ctl"><button id="mode" class="sm">循環全部</button><button id="prev">⏮</button><button id="pp" class="big">▶</button><button id="next">⏭</button><button id="sl" class="sm">定時</button></div>
+</div></div>
+<div class="lyr" id="lyr"><div class="top"><span style="color:#d9b97a;font-size:14px">歌詞</span><button id="lc">收起 ▼</button></div><div class="wrap" id="lbody"></div></div>
+<audio id="au" preload="metadata" playsinline></audio>
+<script>
+var D=[{"n": 1, "title": "夜深了 還睡不著", "ref": "彼前 5:7", "verse": "你們要將一切的憂慮卸給神，因為他顧念你們。", "hook": "「夜深了，還睡不著；保護你的，祂不睡覺」", "dur": 192, "secs": [{"t": "主歌", "l": [["凌晨三點 手機還亮著", 0], ["心裡的話 沒有人可說", 0], ["明天的事 一件接一件", 0], ["閉上眼睛 腦子停不下", 0]]}, {"t": "導歌", "l": [["有沒有人 還醒著", 0], ["有沒有人 聽我說", 0]]}, {"t": "副歌", "l": [["夜深了 還睡不著", 0], ["保護你的 祂不睡覺", 0], ["把憂慮 都卸給祂", 0], ["祂顧念你 祂都知道", 0]]}, {"t": "主歌", "l": [["白天笑著 說我很好", 0], ["夜裡才知 自己多累", 0], ["怕失去的 怕做不好的", 0], ["一樣一樣 壓在胸口", 0]]}, {"t": "橋段", "l": [["不用撐著 假裝沒事", 0], ["說不出口的 祂聽得見", 0], ["要將一切的憂慮卸給神", 1], ["因為祂顧念你們", 1]]}, {"t": "尾聲", "l": [["今晚 可以安心睡了", 0], ["有一位醒著 替你看守", 0]]}]}, {"n": 2, "title": "累了 就到我這裡來", "ref": "太 11:28", "verse": "凡勞苦擔重擔的人可以到我這裡來，我就使你們得安息。", "hook": "「累了，就到我這裡來」；「我就使你們得安息」", "dur": 190, "secs": [{"t": "主歌", "l": [["每天趕著 擠上那班車", 0], ["做不完的事 回不完的信", 0], ["笑著說還好 心卻很空", 0], ["扛了太久 不敢放下", 0]]}, {"t": "導歌", "l": [["可是今天 有個聲音", 0], ["輕輕地 對我說", 0]]}, {"t": "副歌", "l": [["累了 就到我這裡來", 0], ["我就使你們得安息", 1], ["累了 就到我這裡來", 0], ["你的重擔 我來幫你提", 0]]}, {"t": "Post-Chorus", "l": [["我給的擔子 是輕的", 0]]}, {"t": "主歌", "l": [["不是不想 停下來歇歇", 0], ["怕一停下 就被人超過", 0], ["重擔壓得 肩膀都彎了", 0], ["連自己也 不敢說累", 0]]}, {"t": "橋段", "l": [["耶穌也曾 這樣疲累", 0], ["走了遠路 坐在井旁", 0], ["祂懂 人累是什麼樣", 0], ["所以祂說 來吧", 0]]}, {"t": "尾聲", "l": [["到祂這裡 心就歇下來", 0]]}]}, {"n": 3, "title": "風浪也聽祂的話", "ref": "可 4:39", "verse": "耶穌醒了，斥責風，向海說：「住了吧！靜了吧！」風就止住，大大地平靜了。", "hook": "「風浪也聽祂的話」；「住了吧，靜了吧」", "dur": 207, "secs": [{"t": "主歌", "l": [["一通電話 天就變了顏色", 0], ["一紙報告 日子全被打亂", 0], ["浪打進船 水都滿了", 0], ["我手足無措 只能呼喊", 0]]}, {"t": "導歌", "l": [["老師 我們快沒命了 你不管嗎", 0]]}, {"t": "副歌", "l": [["風浪也聽祂的話", 0], ["住了吧 靜了吧", 1], ["風就止住 大大平靜", 0], ["連風和海 都聽祂的話", 0]]}, {"t": "主歌", "l": [["祂在船尾 枕著枕頭睡著", 0], ["我們卻怕 怕得不知所措", 0], ["祂醒了 起來斥責那風", 0], ["向海說話 一句就夠", 0]]}, {"t": "橋段", "l": [["為什麼這麼怕", 0], ["這個人 到底是誰", 0], ["浪還會再來", 0], ["你願意 讓祂上船嗎", 0]]}, {"t": "尾聲", "l": [["風浪還會有 可是不用怕", 0], ["船上有祂", 0]]}]}, {"n": 4, "title": "因為你與我同在", "ref": "詩 23:4", "verse": "我雖然行過死蔭的幽谷，也不怕遭害，因為你與我同在；你的杖，你的竿，都安慰我。", "hook": "「因為你與我同在」；「死蔭幽谷，也不怕遭害」", "dur": 264, "secs": [{"t": "主歌", "l": [["群組裡很熱鬧", 0], ["沒有一句是對我說", 0], ["走在人群中 像一個影子", 0], ["回到家 燈還是暗的", 0]]}, {"t": "導歌", "l": [["三千年前 有人這樣唱", 0], ["今夜 我也跟著唱", 0]]}, {"t": "副歌", "l": [["因為你與我同在", 1], ["死蔭幽谷 也不怕遭害", 0], ["你的杖 你的竿 安慰我", 0], ["一生一世 有恩惠慈愛", 0]]}, {"t": "主歌", "l": [["有些路 只能自己走", 0], ["有些夜 沒人能陪我", 0], ["病房的燈 葬禮的花", 0], ["原來你一直都在", 0]]}, {"t": "橋段", "l": [["祂在十字架上 被丟下過", 0], ["為了讓你 永不被丟下", 0], ["祂說 我總不離開你", 0], ["直到最後 祂都在", 0]]}, {"t": "尾聲", "l": [["你在 我就不怕", 0], ["有你同在 就夠了", 0]]}]}, {"n": 5, "title": "平安是買不到的", "ref": "太 16:26", "verse": "人若賺得全世界，賠上自己的生命，有甚麼益處呢？人還能拿甚麼換生命呢？", "hook": "「平安是買不到的」；「追到了，也是一場空」", "dur": 166, "secs": [{"t": "主歌", "l": [["升了職 加了薪 買了房", 0], ["滑著手機 追著別人的光", 0], ["掌聲響完 回到空房間", 0], ["心裡還是 少了一塊", 0]]}, {"t": "導歌", "l": [["再多一點 再多一點", 0], ["就會夠了嗎", 0]]}, {"t": "副歌", "l": [["平安是買不到的", 0], ["追到了 也是一場空", 0], ["平安是買不到的", 0], ["祂賜的 不隨世界搖動", 0]]}, {"t": "主歌", "l": [["吃遍了 玩遍了 拚過了", 0], ["熱鬧散去 還是空虛", 0], ["以為再多一點就夠", 0], ["越多 越怕失去", 0]]}, {"t": "橋段", "l": [["人若賺得全世界", 1], ["賠上自己的生命", 1], ["有甚麼益處呢", 1], ["有一位 用命換了我", 0]]}, {"t": "尾聲", "l": [["祂給的 和世界給的不一樣", 0]]}]}, {"n": 6, "title": "今晚 我先開口", "ref": "弗 2:14", "verse": "因他使我們和睦（原文是因他是我們的和睦），將兩下合而為一，拆毀了中間隔斷的牆；", "hook": "「今晚，我先開口」；「祂使我們和睦」", "dur": 121, "secs": [{"t": "主歌", "l": [["同一張餐桌 誰都不說話", 0], ["話到嘴邊 又吞了回去", 0], ["明明很在乎 說出口卻是刺", 0], ["不知從哪天起 多了一道牆", 0]]}, {"t": "主歌", "l": [["有些人 我不願再見", 0], ["有些話 我不肯先說", 0], ["總想著 都是你的不對", 0], ["連與神 也隔著一道牆", 0]]}, {"t": "導歌", "l": [["誰先開口 誰就輸了", 0], ["我們都這樣想", 0]]}, {"t": "副歌", "l": [["今晚 我先開口", 0], ["那道牆 祂已經拆除", 0], ["今晚 我先開口", 0], ["祂使我們和睦", 1]]}, {"t": "橋段", "l": [["十字架上 仇恨到此為止", 0], ["遠的 近的 祂都去找", 0], ["連我和神 中間那道牆", 0], ["也是祂 先來拆的", 0]]}, {"t": "尾聲", "l": [["對不起", 0], ["我也是", 0]]}]}, {"n": 7, "title": "誰能替我還這筆帳", "ref": "賽 53:5", "verse": "哪知他為我們的過犯受害，為我們的罪孽壓傷。因他受的刑罰，我們得平安；因他受的鞭傷，我們得醫治。", "hook": "「誰能替我還這筆帳」；「因祂受的刑罰，我們得平安」；尾聲「成了」", "dur": 195, "secs": [{"t": "主歌", "l": [["有些事 我不敢再想起", 0], ["有些話 我不敢對人說", 0], ["午夜夢迴 它又找上我", 0], ["我以為 一生都洗不淨", 0]]}, {"t": "導歌", "l": [["我試過忘記 試過補償", 0], ["那筆帳 還在那裡", 0]]}, {"t": "副歌", "l": [["誰能替我還這筆帳", 0], ["我還不起 祂替我扛", 0], ["誰能替我還這筆帳", 0], ["祂受了傷 換我得釋放", 0]]}, {"t": "主歌", "l": [["我試過 做更多好事", 0], ["想把過去 一筆勾銷", 0], ["才發現 良心的帳", 0], ["我自己 怎麼也還不起", 0]]}, {"t": "橋段", "l": [["因祂受的刑罰", 1], ["我們得平安", 1], ["不是我夠好", 0], ["是祂替了我", 0]]}, {"t": "尾聲", "l": [["祂在十字架上說", 0], ["成了", 1]]}]}, {"n": 8, "title": "祂說 願你們平安", "ref": "約 20:19", "verse": "那日（就是七日的第一日）晚上，門徒所在的地方，因怕猶太人，門都關了。耶穌來，站在當中，對他們說：「願你們平安！」", "hook": "「祂說，願你們平安」；「手和肋旁，指給你看」", "dur": 154, "secs": [{"t": "前奏", "l": [["願你們平安", 1]]}, {"t": "主歌", "l": [["因為害怕 我把門鎖上", 0], ["怕被看穿 怕再受傷", 0], ["面具戴久了 連自己都忘", 0], ["誰能走進 這鎖著的心房", 0]]}, {"t": "副歌", "l": [["祂說 願你們平安", 0], ["門關著 祂站在面前", 0], ["祂說 願你們平安", 0], ["手和肋旁 指給你看", 0]]}, {"t": "主歌", "l": [["那一天 門徒也在屋裡", 0], ["他們也怕 門都關著", 0], ["十字架上 他們失去了祂", 0], ["以為一切 都結束了", 0]]}, {"t": "導歌", "l": [["可是 墳墓空了", 0], ["石頭已經挪開", 0]]}, {"t": "橋段", "l": [["祂死過 現在活著", 0], ["所以怕的事 沒那麼大", 0], ["所以門 可以打開了", 0], ["沒看見就信的 有福了", 0]]}]}, {"n": 9, "title": "有人在敲你的門", "ref": "啟 3:20", "verse": "看哪，我站在門外叩門，若有聽見我聲音就開門的，我要進到他那裡去，我與他，他與我一同坐席。", "hook": "「有人在敲你的門」；「門外那位，是愛你的人」", "dur": 190, "secs": [{"t": "主歌", "l": [["門鈴響了 你以為是外送", 0], ["其實有一個人 站了很久", 0], ["不是來要什麼 不是來責備", 0], ["只是想靠近你 一點點", 0]]}, {"t": "導歌", "l": [["看哪 我站在門外叩門", 1]]}, {"t": "副歌", "l": [["有人在敲你的門", 0], ["門外那位 是愛你的人", 0], ["聽見祂聲音 就開門", 0], ["祂要進來 住進你的心", 0]]}, {"t": "主歌", "l": [["你說 我還沒準備好", 0], ["你說 我的過去太髒", 0], ["你說 等我變好了再說", 0], ["祂說 就照你現在的樣子", 0]]}, {"t": "橋段", "l": [["主耶穌 我需要你", 0], ["求你赦免我的罪", 0], ["我信你為我死 又活了", 0], ["我開門 請你進來 作我的主", 0]]}, {"t": "尾聲", "l": [["門開了 祂就進來", 0], ["從今以後 不是一個人", 0]]}]}, {"n": 10, "title": "我留下平安給你們", "ref": "約 14:27", "verse": "我留下平安給你們；我將我的平安賜給你們。我所賜的，不像世人所賜的。你們心裡不要憂愁，也不要膽怯。", "hook": "「我留下平安給你們」；「願神賜福給你，保護你」", "dur": 212, "secs": [{"t": "主歌", "l": [["曾經 我夜夜睡不著", 0], ["曾經 我心裡藏著牆", 0], ["曾經 以為得到就滿足", 0], ["直到 聽見祂叫我的名", 0]]}, {"t": "導歌", "l": [["祂沒有說 從此沒有風浪", 0], ["祂說的是", 0]]}, {"t": "副歌", "l": [["我留下平安給你們", 1], ["你們心裡 不要憂愁", 1], ["我留下平安給你們", 1], ["主的平安 伴我一路走", 0]]}, {"t": "主歌", "l": [["難處還是會來", 0], ["眼淚有時還流", 0], ["但心裡有個 安靜的地方", 0], ["因為祂在我裡面", 0]]}, {"t": "橋段", "l": [["世界給的 會被拿走", 0], ["祂給的 誰也拿不走", 0], ["難處還在 心卻安穩", 0], ["因為祂 已經得勝", 0]]}, {"t": "尾聲", "l": [["願神賜福給你 保護你", 0], ["願祂的臉 向你發光", 0], ["願祂看著你 賜你平安", 0], ["今晚 好好睡", 0]]}]}];
+var au=document.getElementById('au'),cur=-1,mode=0,MODES=['循環全部','單曲循環','隨機播放'],slT=null,seeking=false;
+function $(i){return document.getElementById(i)}
+function fmt(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function buildList(){var h='';for(var i=0;i<D.length;i++){var s=D[i];h+='<div class="row" data-i="'+i+'" id="r'+i+'"><div class="num">'+s.n+'</div><div class="tt"><div class="t1">'+esc(s.title)+'</div><div class="t2">'+esc(s.ref)+'</div></div><div class="bars"><i></i><i></i><i></i></div><div class="du">'+fmt(s.dur)+'</div></div>';}$('list').innerHTML=h;
+var rs=document.querySelectorAll('.row');for(var k=0;k<rs.length;k++){rs[k].onclick=function(){load(parseInt(this.getAttribute('data-i'),10),true)}}}
+function showLyr(i){var s=D[i],h='<h2>'+esc(s.title)+'</h2><div class="verse"><b>'+esc(s.ref)+'</b>'+esc(s.verse)+'</div>';
+for(var a=0;a<s.secs.length;a++){var sc=s.secs[a];h+='<div class="sec"><h4>'+sc.t+'</h4>';for(var b=0;b<sc.l.length;b++){h+='<p'+(sc.l[b][1]?' class="j"':'')+'>'+esc(sc.l[b][0])+'</p>'}h+='</div>'}
+h+='<div class="note">金色的句子取自和合本聖經。<br>其餘歌詞為本詩歌原創。</div>';$('lbody').innerHTML=h}
+function load(i,play){cur=i;var s=D[i];au.src='audio/s'+(s.n<10?'0':'')+s.n+'.mp3';$('nt').textContent=s.n+'．'+s.title;$('tot').textContent=fmt(s.dur);showLyr(i);
+var rs=document.querySelectorAll('.row');for(var k=0;k<rs.length;k++){rs[k].className='row'+(k===i?' on':'')}
+try{au.load()}catch(e){}
+if(play){var p=au.play();if(p&&p.catch)p.catch(function(){})}
+try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:'福音詩歌',album:'平安',artwork:[{src:'img/icon512.png',sizes:'512x512',type:'image/png'}]})}}catch(e){}}
+function toggle(){if(cur<0){load(0,true);return}if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}else au.pause()}
+function step(d,auto){if(cur<0){load(0,true);return}var n;if(mode===2&&D.length>1){do{n=Math.floor(Math.random()*D.length)}while(n===cur)}else n=(cur+d+D.length)%D.length;load(n,true)}
+au.onplay=function(){$('pp').textContent='⏸';var r=$('r'+cur);if(r)r.className='row on pl';try{navigator.mediaSession.playbackState='playing'}catch(e){}};
+au.onpause=function(){$('pp').textContent='▶';var r=$('r'+cur);if(r)r.className='row on';try{navigator.mediaSession.playbackState='paused'}catch(e){}};
+au.onended=function(){if(mode===1){au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){})}else step(1,true)};
+au.ontimeupdate=function(){if(seeking)return;var d=au.duration||(cur>=0?D[cur].dur:0);$('cur').textContent=fmt(au.currentTime);if(d)$('sk').value=Math.round(au.currentTime/d*1000)};
+au.onloadedmetadata=function(){if(isFinite(au.duration))$('tot').textContent=fmt(au.duration)};
+var sk=$('sk');sk.oninput=function(){seeking=true;var d=au.duration||D[cur].dur;$('cur').textContent=fmt(sk.value/1000*d)};
+sk.onchange=function(){var d=au.duration||(cur>=0?D[cur].dur:0);if(cur>=0&&d)au.currentTime=sk.value/1000*d;seeking=false};
+$('pp').onclick=toggle;$('prev').onclick=function(){if(cur>=0&&au.currentTime>4){au.currentTime=0}else step(-1)};$('next').onclick=function(){step(1)};
+$('mode').onclick=function(){mode=(mode+1)%3;this.textContent=MODES[mode]};
+$('now').onclick=function(){if(cur<0)load(0,false);$('lyr').className='lyr show'};$('lc').onclick=function(){$('lyr').className='lyr'};
+$('sl').onclick=function(){var t=$('tm');t.className=t.className.indexOf('show')>-1?'tm':'tm show'};
+var tb=document.querySelectorAll('#tm button');for(var q=0;q<tb.length;q++){tb[q].onclick=function(){var m=parseInt(this.getAttribute('data-m'),10);if(slT){clearTimeout(slT);slT=null}
+if(m>0){slT=setTimeout(function(){au.pause();slT=null;$('sl').textContent='定時';$('sl').className='sm'},m*60000);$('sl').textContent=m+'分後停';}else{$('sl').textContent='定時'}
+$('tm').className='tm'}}
+try{if('mediaSession' in navigator){var ms=navigator.mediaSession;ms.setActionHandler('play',function(){toggle()});ms.setActionHandler('pause',function(){au.pause()});ms.setActionHandler('previoustrack',function(){step(-1)});ms.setActionHandler('nexttrack',function(){step(1)});try{ms.setActionHandler('seekto',function(e){if(e&&e.seekTime!=null)au.currentTime=e.seekTime})}catch(e2){}}}catch(e){}
+buildList();
+</script></body></html>
