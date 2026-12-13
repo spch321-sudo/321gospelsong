@@ -142,7 +142,7 @@ h+='<div class="sec"><button class="btn gold full" data-go="/pray">我想試著�
 function pPray(){var lines=['主耶穌，我需要你。','求你赦免我的罪。','我相信你為我死，又復活了。','我現在開門，請你進來，作我的主。','謝謝你愛我。阿們。'];
 var h=backBtn('/know','回上一頁')+'<h2>試著禱告</h2><p class="p" style="color:#c8c2b4">不用照著念。想說的是你自己的話，神都聽得見。</p><div class="prayer">'+lines.join('<br>')+'</div><div class="row2"><button class="btn" data-go="/p/9" data-play="9">一起聽〈有人在敲你的門〉</button></div>';
 h+='<div class="sec"><h2 style="font-size:21px">接下來</h2><ul class="tips"><li>神聽見了。</li><li>可以告訴送歌給你的朋友。</li><li>可以從約翰福音開始，一天讀一小段。</li></ul><button class="btn gold full" data-act="talk" data-n="-1">告訴朋友</button><button class="btn full" data-go="/week">七天陪伴</button><button class="btn full" data-go="/">回到歌</button></div>';return h}
-function pAbout(){return backBtn('/','回首頁')+'<h2>關於這些歌</h2><div class="p">這些歌的歌詞由人撰寫、審訂。每首歌主打的那一節經文，逐字照和合本。</div><div class="p">歌聲與編曲由 AI 協助製作，我們照實告訴你。</div><div class="p">這個 App 不要你註冊，不收集你的資料。收藏與聽過的紀錄，只存在你自己的手機裡。</div><div class="p">歌是一扇門，不是一張網。你隨時可以離開。</div><button class="btn full" data-go="/guide">給送歌的人</button><div class="bless">國度321空中團契　敬獻</div>'}
+function pAbout(){return backBtn('/','回首頁')+'<h2>關於這些歌</h2><div class="p">這些歌的歌詞由人撰寫、審訂。每首歌主打的那一節經文，逐字照和合本。</div><div class="p">歌聲與編曲由 AI 協助製作，我們照實告訴你。</div><div class="p">這個 App 不要你註冊，不收集你的資料。收藏與聽過的紀錄，只存在你自己的手機裡。</div><div class="p">歌是一扇門，不是一張網。你隨時可以離開。</div><button class="btn full" data-go="/guide">給送歌的人</button><div class="bless">國度321空中團契　敬獻<br><small style="color:#8f8a7e">版本 '+VER+'</small></div>'}
 function pTime(n){var s=song(n),h=backBtn('/','回首頁')+'<h2>對時：'+esc(s.title)+'</h2><p class="p">按「播放」，每唱到一行新歌詞，就按「這一行」。按錯就按「退一行」。</p><div class="row2"><button class="btn" data-act="toggle">播放／暫停</button></div><div id="tl">';
 var k=0;for(var a=0;a<s.secs.length;a++){for(var b=0;b<s.secs[a].l.length;b++){h+='<p class="ln" id="tl'+k+'">'+esc(s.secs[a].l[b][0])+'</p>';k++}}
 h+='</div><button class="btn gold full" data-act="mark" style="position:sticky;bottom:90px">這一行</button><button class="btn full" data-act="unmark">退一行</button><button class="btn full" data-act="tdone">完成，顯示結果</button><textarea id="tout" readonly></textarea>';return h}
@@ -225,6 +225,17 @@ else if(act==='mark'){var k=tmark.length;var all=document.querySelectorAll('#tl 
 else if(act==='unmark'){if(tmark.length){tmark.pop();var al=document.querySelectorAll('#tl .ln');al[tmark.length].className='ln';al[tmark.length].style.opacity=1}}
 else if(act==='tdone'){$('tout').value='"'+cur+'":'+JSON.stringify(tmark)+','}
 });
+/*UPD*/
+/* ---------- 自動更新 ---------- */
+var VER='2026.12.14.0023',pendingUpd=false;
+function applyUpdate(){try{if(sessionStorage.getItem('upd')===pendingUpd)return;sessionStorage.setItem('upd',pendingUpd)}catch(e){}
+var done=function(){location.reload()};
+try{if(window.caches){caches.keys().then(function(ks){var p=[];for(var i=0;i<ks.length;i++){if(ks[i].indexOf('gs-shell')===0)p.push(caches.delete(ks[i]))}Promise.all(p).then(done,done)},done)}else done()}catch(e){done()}}
+function checkUpd(){if(!/^https?:/.test(location.protocol))return;try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==VER){pendingUpd=j.v;if(au.paused){toast('有新版本，正在更新…');setTimeout(applyUpdate,900)}else{toast('有新版本，這首歌聽完後會自動更新')}}}).catch(function(){})}catch(e){}}
+au.addEventListener('pause',function(){if(pendingUpd&&!au.ended)setTimeout(function(){if(au.paused)applyUpdate()},1500)});
+au.addEventListener('ended',function(){if(pendingUpd)setTimeout(applyUpdate,800)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpd()});
+setInterval(checkUpd,30*60*1000);setTimeout(checkUpd,2500);
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
 render();
 </script></body></html>
