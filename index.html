@@ -25,7 +25,12 @@ h2{font-size:24px;font-weight:600;margin:10px 0 8px;line-height:1.5}
 .last small{display:block;color:#e6c887;font-size:13px;margin-bottom:2px}
 .quiet{margin-top:26px;text-align:center;line-height:2.4}
 .quiet button{background:none;border:0;color:#bdb7a8;font-size:15px;font-family:inherit;text-decoration:underline;padding:6px 10px;cursor:pointer}
-.big{display:block;margin:16px auto;width:84px;height:84px;border-radius:50%;border:0;background:#e6c887;color:#172433;font-size:34px;cursor:pointer}
+.big{display:block;margin:0;width:66px;height:66px;border-radius:50%;border:0;background:#e6c887;color:#172433;font-size:26px;cursor:pointer;box-shadow:0 4px 16px rgba(230,200,135,.28);flex:0 0 auto}
+.tr{display:flex;align-items:center;justify-content:center;gap:26px;margin:14px 0 4px}
+.sk{width:46px;height:46px;border-radius:50%;border:1px solid rgba(230,200,135,.4);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto}
+.sk svg{width:20px;height:20px;fill:#e9dfc8}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 6px}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(230,200,135,.3);color:#d8cfbb;border-radius:16px;padding:5px 13px;font-size:13px;font-family:inherit;min-height:32px;cursor:pointer}
 .seek{display:flex;align-items:center;gap:8px;margin:4px 0 6px}
 .seek em{font-style:normal;font-size:13px;color:#bdb7a8;width:40px;text-align:center}
 input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:rgba(255,255,255,.22);outline:none;margin:10px 0}
@@ -156,8 +161,9 @@ h+='</div><div class="quiet"><button data-act="album">依序聽《平安》十�
 function pPlay(n,q){var s=song(n);if(q.f){fromFriend=true;ls('from','1');friendNote=q.m||'';if(q.m)ls('fromnote',q.m)}
 var h=backBtn('/','回首頁')+'<h2>'+esc(tt(s))+'</h2>';
 if(q.f&&q.m)h+='<div class="note"><small>朋友寫給你</small>\u0001'+esc(q.m)+'\u0002</div>';
-h+='<button class="big" id="pp" data-act="toggle">▶</button><div class="seek"><em id="tcur">0:00</em><input type="range" id="sk" min="0" max="1000" value="0"><em>'+fmt(s.dur)+'</em></div>';
-h+='<div class="row2"><button class="btn" data-act="prev">‹ 上一首</button><button class="btn" data-act="next">下一首 ›</button></div><div style="margin-top:8px"><button class="btn" data-act="pm" style="width:100%">'+pmLabel()+'</button></div><div class="row2" style="margin-top:8px"><button class="btn" data-go="/time/'+n+'">校正歌詞時間</button>'+(T[n]&&T[n].length?'<button class="btn" data-act="tclr" data-n="'+n+'">清除校正</button>':'')+'</div>';
+h+='<div class="seek" style="margin-top:14px"><em id="tcur">0:00</em><input type="range" id="sk" min="0" max="1000" value="0"><em>'+fmt(s.dur)+'</em></div>';
+h+='<div class="tr"><button class="sk" data-act="prev" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button><button class="big" id="pp" data-act="toggle">▶</button><button class="sk" data-act="next" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"/></svg></button></div>';
+h+='<div class="chips"><button class="chip" data-act="pm">'+pmLabel()+'</button><button class="chip" data-go="/time/'+n+'">校正歌詞時間</button>'+(T[n]&&T[n].length?'<button class="chip" data-act="tclr" data-n="'+n+'">清除校正</button>':'')+'</div>';
 h+=(L==='en'?'<p class="p" style="color:#bdb7a8;font-size:14px">歌詞為中文。</p>':'')+(T[n]&&T[n].length?'':'<p class="p" style="color:#8f8a7e;font-size:13px">歌詞會跟著歌聲變色並自動捲動（依歌詞長度估算，可能略有誤差）。</p>')+'<div id="lyr">';var k=0;for(var a=0;a<s.secs.length;a++){var sc=s.secs[a];h+='<div class="sec"><h4>'+sc.t+'</h4>';for(var b=0;b<sc.l.length;b++){h+='<p class="ln'+(sc.l[b][1]?' j':'')+'">\u0001'+esc(sc.l[b][0])+'\u0002</p>';k++}h+='</div>'}
 h+='</div><div class="fs"><button data-act="fsm">A−</button><button data-act="fsp">A＋</button></div>';
 h+='<button class="btn gold full" data-go="/a/'+n+'">這首歌在說什麼</button><button class="btn full" data-go="/send/'+n+'">送給朋友</button>';return h}
@@ -265,7 +271,7 @@ else if(act==='tdone'){var nl=document.querySelectorAll('#tl .ln').length;if(tma
 });
 /*UPD*/
 /* ---------- 自動更新 ---------- */
-var VER='2026.12.14.0059',pendingUpd=false;
+var VER='2026.12.14.0113',pendingUpd=false;
 function applyUpdate(force){try{if(!force&&sessionStorage.getItem('upd')===pendingUpd)return;sessionStorage.setItem('upd',pendingUpd)}catch(e){}
 var done=function(){var u=location.pathname+'?u='+Date.now()+location.hash;location.replace(u)};
 var fresh=function(){var fs=['index.html','sw.js','manifest.json','version.json','data/a01.js'],p=[];for(var i=0;i<fs.length;i++){try{p.push(fetch(fs[i]+'?t='+Date.now(),{cache:'reload'}).catch(function(){}))}catch(e){}}try{p.push(fetch('index.html',{cache:'reload'}).catch(function(){}));p.push(fetch(location.pathname,{cache:'reload'}).catch(function(){}))}catch(e){}return Promise.all(p)};
