@@ -123,7 +123,7 @@ try{ms.setActionHandler('seekto',function(e){if(e&&e.seekTime!=null)au.currentTi
 function pHome(){var h='<img class="cover" src="img/cover.jpg" alt="福音詩歌"><h1>你現在怎麼了？</h1><p class="sub">選一個最像你現在的樣子，<br>我們為你放一首歌。</p>';
 var lp=parseInt(ls('lp'),10);if(lp&&song(lp)){h+='<button class="last" data-go="/p/'+lp+'"><small>上次聽到一半</small>'+esc(song(lp).title)+'</button>'}
 h+='<div class="cards">';var ri=readyIds();for(var i=0;i<ri.length;i++){var sx=song(ri[i]);if(sx.mood)h+='<button class="card" data-go="/p/'+sx.id+'">'+esc(sx.mood)+'</button>'}
-h+='</div><div class="quiet"><button data-act="album">依序聽《平安》十首</button><br><button data-go="/sleep">睡前聽</button><br><button data-act="dl">存到手機，沒網路也能聽</button><br><button data-go="/about">關於這些歌</button></div><div class="bless">願你今晚，有一點安靜。</div>';return h}
+h+='</div><div class="quiet"><button data-act="album">依序聽《平安》十首</button><br><button data-go="/albums">十四輯全部歌曲</button><br><button data-go="/sleep">睡前聽</button><br><button data-act="dl">存到手機，沒網路也能聽</button><br><button data-go="/about">關於這些歌</button></div><div class="bless">願你今晚，有一點安靜。</div>';return h}
 function pPlay(n,q){var s=song(n);if(q.f){fromFriend=true;ls('from','1');friendNote=q.m||'';if(q.m)ls('fromnote',q.m)}
 var h=backBtn('/','回首頁')+'<h2>'+esc(s.title)+'</h2>';
 if(q.f&&q.m)h+='<div class="note"><small>朋友寫給你</small>'+esc(q.m)+'</div>';
@@ -162,15 +162,26 @@ h+='<div class="sec"><h2 style="font-size:21px">傳遞原則</h2><ul class="tips
 h+='<div class="sec"><h2 style="font-size:21px">朋友這樣說，可以怎麼回</h2><div class="p"><b>「蠻好聽的」</b><br>「哪一句你最有感覺？」</div><div class="p"><b>「我不信這個」</b><br>「沒關係，歌只是想陪你。你不用信，也可以聽。」</div><div class="p"><b>「我最近真的很累」</b><br>先聽他說。可以問：「想說說嗎？」之後再看要不要送歌。</div></div>';
 h+='<div class="sec"><h2 style="font-size:21px">每首歌</h2>';for(var al=0;al<ALB.length;al++){var ids=albIds(ALB[al].a);if(!ids.length)continue;h+='<h2 style="font-size:19px;margin-top:22px">第 '+ALB[al].a+' 輯《'+ALB[al].name+'》</h2>';for(var i=0;i<ids.length;i++){var s=song(ids[i]);h+='<div class="p"><b>'+s.n+'．'+esc(s.title)+'</b><br><span style="font-size:15px;color:#d9d2c2">'+esc(s.gospel)+'</span><br><span style="font-size:15px;color:#e6c887">對話一問：'+esc(s.ask)+'</span></div>'}}h+='</div>';
 h+='<div class="sec"><h2 style="font-size:21px">七天陪伴的帶領提示</h2>';for(var j=0;j<WEEK.length;j++){h+='<div class="p"><b>第 '+(j+1)+' 天</b>　'+esc(WEEK[j][2])+'</div>'}h+='</div>';return h}
+
+function isReady(id){return !!ALB[ALL[id].album-1].ready}
+function pAlbums(){var h=backBtn('/','回首頁')+'<h2>十四輯全部歌曲</h2><p class="p" style="color:#c8c2b4">《平安》已經可以聽。其他輯的歌詞與內容先放在這裡，歌錄好就能播放。</p>';
+for(var i=0;i<ALB.length;i++){var a=ALB[i];h+='<button class="day" data-go="/album/'+a.a+'"><b>第 '+a.a+' 輯</b><span>《'+esc(a.name)+'》'+(a.ready?'':'<small style="color:#bdb7a8">　歌詞預覽</small>')+'</span></button>'}return h}
+function pAlbum(a){var ids=albIds(a),al=ALB[a-1];var h=backBtn('/albums','全部專輯')+'<h2>第 '+a+' 輯《'+esc(al.name)+'》</h2>';
+for(var i=0;i<ids.length;i++){var s=song(ids[i]);h+='<button class="day" data-go="/view/'+s.id+'"><b>'+s.n+'</b><span>'+esc(s.title)+'<br><small style="color:#bdb7a8">'+esc(s.ref)+'</small></span></button>'}return h}
+function pView(id){var s=song(id),ok=isReady(id);var h=backBtn('/album/'+s.album,'《'+ALB[s.album-1].name+'》')+'<h2>'+esc(s.title)+'</h2>';
+if(ok)h+='<button class="btn gold full" data-go="/p/'+id+'" data-play="'+id+'">聽這首歌</button>';else h+='<div class="note"><small>歌詞預覽</small>這首歌還沒有錄好。</div>';
+h+='<div class="verse">'+esc(s.verse.replace(/^「/,''))+'<b>'+esc(s.ref)+'　（和合本）</b></div><div class="plain">'+esc(s.plain)+'</div><div class="ask"><small>想一想</small>'+esc(s.ask)+'</div>';
+for(var a=0;a<s.secs.length;a++){var sc=s.secs[a];h+='<div class="sec"><h4>'+sc.t+'</h4>';for(var b=0;b<sc.l.length;b++){h+='<p class="ln'+(sc.l[b][1]?' j':'')+'" style="font-size:19px">'+esc(sc.l[b][0])+'</p>'}h+='</div>'}
+return h}
 /* ---------- router ---------- */
 var tmark=[];
 function render(){var r=parse(),h='',n=r.id;if(r.q&&r.q.f){fromFriend=true;ls('from','1')}
-if(r.name==='guide'&&!GS.allLoaded){h='<div class="top"><button class="back" data-go="/about">‹ 回上一頁</button></div><p class="sub">載入中…</p>';$('app').innerHTML=h;loadAll(function(){GS.allLoaded=true;render()});return}
+if((r.name==='guide'||r.name==='albums'||r.name==='album'||r.name==='view')&&!GS.allLoaded){h='<div class="top"><button class="back" data-go="/">‹ 回首頁</button></div><p class="sub">載入中…</p>';$('app').innerHTML=h;loadAll(function(){GS.allLoaded=true;render()});return}
 if((r.name==='p'||r.name==='a'||r.name==='send'||r.name==='time')&&ALL[n]&&!ALB[ALL[n].album-1].ready){location.replace('#/');return}
 if(r.name==='p'&&ALL[n])h=pPlay(n,r.q);
 else if(r.name==='a'&&ALL[n])h=pAfter(n);
 else if(r.name==='send'&&ALL[n])h=pSend(n);
-else if(r.name==='know')h=pKnow();else if(r.name==='pray')h=pPray();else if(r.name==='about')h=pAbout();else if(r.name==='sleep')h=pSleep();else if(r.name==='week')h=pWeek();else if(r.name==='day')h=pDay(n);else if(r.name==='guide')h=pGuide();
+else if(r.name==='know')h=pKnow();else if(r.name==='pray')h=pPray();else if(r.name==='about')h=pAbout();else if(r.name==='sleep')h=pSleep();else if(r.name==='week')h=pWeek();else if(r.name==='day')h=pDay(n);else if(r.name==='guide')h=pGuide();else if(r.name==='albums')h=pAlbums();else if(r.name==='album'&&ALB[n-1])h=pAlbum(n);else if(r.name==='view'&&ALL[n])h=pView(n);
 else if(r.name==='time'&&ALL[n]){h=pTime(n);tmark=[]}else h=pHome();
 $('app').innerHTML=h;document.body.className=(r.name==='sleep'?'sleep':'');window.scrollTo(0,0);if(r.name==='p'&&cur!==n){loadSong(n,false,false)}
 if(r.name==='time'&&cur!==n){loadSong(n,false,false)}
