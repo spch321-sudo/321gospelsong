@@ -271,7 +271,7 @@ else if(act==='tdone'){var nl=document.querySelectorAll('#tl .ln').length;if(tma
 });
 /*UPD*/
 /* ---------- 自動更新 ---------- */
-var VER='2026.12.14.0117-eco1230-hub1230-td1230',pendingUpd=false;
+var VER='2026.12.14.0117-eco1230-hub1230-td1230-gp1230',pendingUpd=false;
 function applyUpdate(force){try{if(!force&&sessionStorage.getItem('upd')===pendingUpd)return;sessionStorage.setItem('upd',pendingUpd)}catch(e){}
 var done=function(){var u=location.pathname+'?u='+Date.now()+location.hash;location.replace(u)};
 var fresh=function(){var fs=['index.html','sw.js','manifest.json','version.json','data/a01.js'],p=[];for(var i=0;i<fs.length;i++){try{p.push(fetch(fs[i]+'?t='+Date.now(),{cache:'reload'}).catch(function(){}))}catch(e){}}try{p.push(fetch('index.html',{cache:'reload'}).catch(function(){}));p.push(fetch(location.pathname,{cache:'reload'}).catch(function(){}))}catch(e){}return Promise.all(p)};
@@ -285,5 +285,5 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)chec
 setInterval(checkUpd,30*60*1000);setTimeout(checkUpd,2500);
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})}catch(e){}}
 render();
-</script><script src="eco321.js?v=eco1230h" data-auto></script>
+</script><script src="eco321.js?v=eco1230n" data-auto></script>
 </body></html>
